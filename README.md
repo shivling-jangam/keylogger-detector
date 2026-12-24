@@ -85,4 +85,15 @@ The dashboard provides a synthetic demo report and a local live-scan mode.
 
 ![Keylogger Detector Dashboard](docs/images/dashboard-overview.png)
 
-To try the dashboard locally, follow the Run instructions above.
+To try the dashboard locally, follow the Run instructions above. 
+
+
+## Author
+
+**Shivling Jangam**  
+Cybersecurity Enthusiast | Aspiring SOC Analyst L1
+
+- **GitHub:** [shivling-jangam](https://github.com/shivling-jangam)
+- **LinkedIn:** [Shivling Jangam](https://www.linkedin.com/in/shivling-jangam-55a37a415/)
+
+Built as a defensive cybersecurity project for learning macOS security monitoring and threat detection.
