@@ -105,3 +105,15 @@ def test_sample_report_matches_a_fresh_synthetic_scan():
                      "launch_suspicious_location|com.example.updater", "tcc_input_monitoring|com.example.macro-tool"):
         assert expected in keys
     assert not any("ollama" in k or "com.apple.Terminal" in k or "denied" in k for k in keys)
+
+
+def test_scan_continues_when_tcc_database_is_unavailable(tmp_path):
+    tcc_db = tmp_path / "unreadable.db"
+    tcc_db.write_bytes(b"not a valid SQLite database")
+
+    report = scan(tmp_path, tcc_dbs=[tcc_db])
+
+    assert report["tcc"]["status"] == "unavailable"
+    assert report["summary"]["processes_scanned"] == len(PROCS)
+    assert report["summary"]["tcc_status"] == "unavailable"
+    assert any(f["id"].startswith("proc_") for f in report["findings"])

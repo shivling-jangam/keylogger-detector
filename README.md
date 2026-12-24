@@ -37,11 +37,14 @@ python -m app.cli --save-baseline data/baseline.json  # remember today's finding
 python -m app.cli --compare data/baseline.json        # later: show what is new or resolved
 python -m streamlit run dashboard/app.py              # dashboard with a synthetic demo report and a live scan mode
 ```
-For the permission review, give your terminal **Full Disk Access** (System Settings > Privacy & Security > Full Disk Access),
-then restart it. Without it the scan still works but reports the permission data as unavailable. Copy
-`sample_data/allowlist.example.json` to make your own allowlist (process names, path prefixes, bundle IDs).
+**Full Disk Access is optional for running the scanner.** Without it, process and launch-item
+checks still run, but the Input Monitoring and Accessibility permission review may report
+`unavailable`. Granting Full Disk Access to your terminal and restarting it may allow that
+additional review; this project does not require you to grant it. You can also review these
+permissions manually in System Settings > Privacy & Security > Input Monitoring and Accessibility.
 
-You can also check by hand: System Settings > Privacy & Security > **Input Monitoring** and **Accessibility**. Remove anything you do not recognise.
+Copy `sample_data/allowlist.example.json` to make your own allowlist (process names, path prefixes, bundle IDs).
+
 
 ## What the findings mean
 | Severity | Meaning |
@@ -61,7 +64,7 @@ device**, remove the item, and consider a reinstall or professional help. Do not
 - Process details for other users' or protected processes are unreadable without elevated access. Unreadable counts are reported.
 - Login Items added through System Settings, cron jobs, browser extensions and kernel extensions are not inspected.
 - Code-signature checks use macOS `codesign` and are limited to 50 programs per scan; ad-hoc signatures are common for developer builds.
-- Verified on Linux with Python 3.12 using synthetic data and fake permission databases; the live macOS paths (`codesign`, real TCC databases) are untested on a real Mac.
+- Exercised on macOS 26.6.2 (Apple Silicon): live process and launch-item collection and code-signature checks ran successfully. TCC permission-database access remained unavailable because Full Disk Access was not granted. Automated tests use synthetic data and fake permission databases.
 
 ## Future improvements
 Login Items and cron inspection, browser-extension review, a labelled test corpus, scheduled scans with notifications, Windows and Linux persistence checks.
