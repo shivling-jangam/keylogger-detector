@@ -73,6 +73,12 @@ device**, remove the item, and consider a reinstall or professional help. Do not
 ## Future improvements
 Login Items inspection, browser-extension review, a labelled test corpus, scheduled scans with notifications, Windows and Linux persistence checks.
 
+## Live Demo
+
+[Open Keylogger Detector Dashboard](https://keylogger-detector-r7jkdlksa7zbanmga5hzcg.streamlit.app)
+
+**Note:** The public demo uses synthetic data. Live scanning of your Mac is available locally only.
+
 ## Dashboard Screenshots
 
 The dashboard provides a synthetic demo report and a local live-scan mode.
