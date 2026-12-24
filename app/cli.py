@@ -38,7 +38,8 @@ def main(argv=None) -> int:
         print(json.dumps({**report, "baseline_diff": diff}, indent=2))
         return 0
     s = report["summary"]
-    print(f"Processes: {s['processes_scanned']} ({s['processes_unreadable']} unreadable)  Launch items: {s['launch_items']}  "
+    print(f"Processes: {s['processes_scanned']} ({s['processes_unreadable']} unreadable)  "
+          f"Launch items: {s['launch_items']}  Cron entries: {s['cron_items']} [{s['cron_status']}]  "
           f"Permissions reviewed: {s['permissions_reviewed']} [{s['tcc_status']}]")
     print(f"Findings: {s['findings']}  {s['by_severity']}  (allowlisted: {s['suppressed_by_allowlist']})")
     for f in report["findings"]:

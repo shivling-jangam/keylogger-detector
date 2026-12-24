@@ -18,7 +18,7 @@ BASELINE = ROOT / "data" / "baseline.json"
 
 st.set_page_config(page_title="Keylogger Detector", layout="wide")
 st.title("Keylogger Detector")
-st.caption("Defensive, read-only review of processes, launch-at-login items and input-monitoring permissions on this computer. "
+st.caption("Defensive, read-only review of processes, launch items, current-user cron entries and input-monitoring permissions. "
            "It cannot prove a keylogger is present or absent.")
 
 mode = st.radio("Mode", ["Sample report (synthetic)", "Scan this computer"], horizontal=True)
@@ -31,7 +31,7 @@ else:
         st.session_state["report"] = scan_system()
     report = st.session_state.get("report")
     if report is None:
-        st.info("Click Run scan. Reading some data needs Full Disk Access for your terminal (System Settings > Privacy & Security).")
+        st.info("Click Run scan. Process and launch-item checks work without Full Disk Access; some macOS permission data may be unavailable.")
 
 if report:
     s = report["summary"]
@@ -57,9 +57,12 @@ if report:
     else:
         st.success("No findings. This does not prove the computer is free of keyloggers.")
 
-    permissions, launch = st.tabs(["Input-monitoring permissions", "Launch items"])
+    permissions, launch, cron = st.tabs(["Input-monitoring permissions", "Launch items", "Cron entries"])
     permissions.dataframe(pd.DataFrame(report["permissions"]), use_container_width=True, hide_index=True)
     launch.dataframe(pd.DataFrame(report["launch_items"]), use_container_width=True, hide_index=True)
+    if report["cron"]["status"] != "ok":
+        cron.warning(report["cron"]["detail"])
+    cron.dataframe(pd.DataFrame(report["cron_items"]), use_container_width=True, hide_index=True)
 
     left, right = st.columns(2)
     if left.button("Save as baseline", key="save_baseline"):

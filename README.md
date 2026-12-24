@@ -1,12 +1,14 @@
 # Keylogger Detector
 
 A defensive, **read-only** portfolio project that helps you review your own computer for signs of keystroke-capturing
-software. It looks at three things and reports findings with plain-language advice:
+software. It reviews four areas and reports findings with plain-language advice:
 
 1. **Processes:** programs running from temporary, shared or hidden folders; names that resemble known keylogging or
    monitoring products; scripts that use keyboard-hook APIs (such as `pynput`); programs that are unsigned (macOS).
 2. **Launch-at-login items:** LaunchAgents and LaunchDaemons that start programs from unusual places or point to missing files.
-3. **macOS permissions:** which apps hold **Input Monitoring** or **Accessibility** access, the permissions an app needs to
+
+3. **Current-user cron entries:** scheduled commands are reviewed for monitoring-related names and unusual file locations. Other users' crontabs are not inspected.
+4. **macOS permissions:** which apps hold **Input Monitoring** or **Accessibility** access, the permissions an app needs to
    observe keystrokes system-wide. This is the most reliable signal on a modern Mac.
 
 **It never records keystrokes, screen content or files.** It only reads process information, launch-item property
@@ -62,9 +64,9 @@ device**, remove the item, and consider a reinstall or professional help. Do not
 - Accessibility tools, password managers, automation apps (for example Karabiner or Hammerspoon) and parental-control or employee-monitoring software legitimately use the same permissions and will be flagged. Use the allowlist for software you trust.
 - Name lists and keyword checks are small and easy to evade; expect false negatives. No detection rates are claimed.
 - Process details for other users' or protected processes are unreadable without elevated access. Unreadable counts are reported.
-- Login Items added through System Settings, cron jobs, browser extensions and kernel extensions are not inspected.
+- Login Items added through System Settings, other users' crontabs, browser extensions and kernel extensions are not inspected.
 - Code-signature checks use macOS `codesign` and are limited to 50 programs per scan; ad-hoc signatures are common for developer builds.
 - Exercised on macOS 26.6.2 (Apple Silicon): live process and launch-item collection and code-signature checks ran successfully. TCC permission-database access remained unavailable because Full Disk Access was not granted. Automated tests use synthetic data and fake permission databases.
 
 ## Future improvements
-Login Items and cron inspection, browser-extension review, a labelled test corpus, scheduled scans with notifications, Windows and Linux persistence checks.
+Login Items inspection, browser-extension review, a labelled test corpus, scheduled scans with notifications, Windows and Linux persistence checks.

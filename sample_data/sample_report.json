@@ -16,7 +16,9 @@
       "medium": 3,
       "low": 4,
       "info": 0
-    }
+    },
+    "cron_items": 0,
+    "cron_status": "ok"
   },
   "findings": [
     {
@@ -200,5 +202,10 @@
     "No keystrokes, screen content or file contents (other than script text for keyword checks) are read or stored.",
     "Heuristics and name lists are incomplete and can produce false positives and false negatives.",
     "Some processes and permission data are not readable without elevated access (Full Disk Access on macOS)."
-  ]
+  ],
+  "cron_items": [],
+  "cron": {
+    "status": "ok",
+    "detail": "Synthetic sample: no current-user crontab entries."
+  }
 }

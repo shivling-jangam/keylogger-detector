@@ -69,3 +69,47 @@ def test_read_tcc_unsupported_unreadable_and_read_only(tmp_path):
     before = (tmp_path / "ro.db").read_bytes()
     collectors.read_tcc([tmp_path / "ro.db"])
     assert (tmp_path / "ro.db").read_bytes() == before
+
+
+
+def test_collect_crontab_parses_entries_without_modifying_them(monkeypatch):
+    from types import SimpleNamespace
+
+    calls = []
+
+    def fake_run(args, **kwargs):
+        calls.append((args, kwargs))
+        return SimpleNamespace(
+            returncode=0,
+            stdout="# comment\n\n*/5 * * * * /usr/bin/example\n@reboot /tmp/unknown-tool\n",
+            stderr="",
+        )
+
+    monkeypatch.setattr(collectors.subprocess, "run", fake_run)
+    result = collectors.collect_crontab()
+
+    assert result["status"] == "ok"
+    assert len(result["rows"]) == 2
+    assert result["rows"][0]["schedule"] == "*/5 * * * *"
+    assert result["rows"][0]["command"] == "/usr/bin/example"
+    assert result["rows"][1]["schedule"] == "@reboot"
+    assert calls[0][0] == ["crontab", "-l"]
+    assert calls[0][1]["timeout"] == 5
+    assert calls[0][1]["capture_output"] is True
+
+
+def test_collect_crontab_handles_no_crontab_and_unavailable(monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(
+        collectors.subprocess, "run",
+        lambda *a, **k: SimpleNamespace(returncode=1, stdout="", stderr="no crontab for test"),
+    )
+    assert collectors.collect_crontab()["status"] == "ok"
+    assert collectors.collect_crontab()["rows"] == []
+
+    def unavailable(*args, **kwargs):
+        raise FileNotFoundError("crontab unavailable")
+
+    monkeypatch.setattr(collectors.subprocess, "run", unavailable)
+    assert collectors.collect_crontab()["status"] == "unavailable"

@@ -137,3 +137,47 @@ def check_permission(row: dict) -> list[dict]:
                            f"{label} granted to a program in an unusual location", client, client,
                            "Revoke the permission and investigate this program.", (client,)))
     return out
+
+
+
+def check_cron_item(item: dict) -> list[dict]:
+    """Flag potentially suspicious cron commands for manual review."""
+    command = item.get("command") or ""
+    line = item.get("line", "?")
+    schedule = item.get("schedule") or "(unknown schedule)"
+    subject = f"crontab line {line}"
+    out = []
+    identifiers = (command,)
+
+    if MONITOR_NAMES.search(command):
+        out.append(finding(
+            "cron_monitoring_command", "medium", "persistence",
+            "Cron command contains a monitoring-related name",
+            subject, command,
+            "Confirm that you installed and recognize this scheduled command.",
+            identifiers,
+        ))
+
+    paths = re.findall(r"/[A-Za-z0-9_./-]+", command)
+    for path in paths:
+        where = location_class(path)
+        if where == "suspicious":
+            out.append(finding(
+                "cron_suspicious_location", "high", "persistence",
+                "Cron command references a program in a temporary or shared folder",
+                subject, f"{schedule}: {path}",
+                "Investigate the scheduled command and its file before taking action.",
+                identifiers + (path,),
+            ))
+            break
+        if where == "hidden":
+            out.append(finding(
+                "cron_hidden_location", "medium", "persistence",
+                "Cron command references a program in a hidden folder",
+                subject, f"{schedule}: {path}",
+                "Confirm that you recognize the scheduled program and its purpose.",
+                identifiers + (path,),
+            ))
+            break
+
+    return out

@@ -69,6 +69,10 @@ def scan_system(processes=None, launch_dirs=None, tcc_dbs=None, allowlist=None, 
     for row in tcc["rows"]:
         findings += rules.check_permission(row)
 
+    cron = collectors.collect_crontab()
+    for item in cron["rows"]:
+        findings += rules.check_cron_item(item)
+
     kept = [f for f in findings if not _allowlisted(f, allowlist)]
     suppressed = [{"id": f["id"], "subject": f["subject"]} for f in findings if _allowlisted(f, allowlist)]
     kept.sort(key=lambda f: (rules.SEVERITY_RANK[f["severity"]], f["category"], f["subject"], f["id"]))
@@ -78,11 +82,15 @@ def scan_system(processes=None, launch_dirs=None, tcc_dbs=None, allowlist=None, 
         "scanned_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "summary": {"processes_scanned": len(processes), "processes_unreadable": unreadable,
                     "launch_items": len(items), "permissions_reviewed": len(tcc["rows"]),
-                    "tcc_status": tcc["status"], "findings": len(kept), "suppressed_by_allowlist": len(suppressed),
+                    "tcc_status": tcc["status"], "cron_items": len(cron["rows"]),
+                    "cron_status": cron["status"], "findings": len(kept),
+                    "suppressed_by_allowlist": len(suppressed),
                     "by_severity": counts},
         "findings": kept, "suppressed": suppressed,
         "launch_items": [{"label": i["label"], "path": i["path"], "program": i["program"]} for i in items[:200]],
         "permissions": tcc["rows"][:200], "tcc": {"status": tcc["status"], "detail": tcc["detail"]},
+        "cron_items": cron["rows"][:200],
+        "cron": {"status": cron["status"], "detail": cron["detail"]},
         "interpretation": INTERPRETATION, "limitations": LIMITATIONS,
     }
 

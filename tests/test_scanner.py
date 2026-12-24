@@ -117,3 +117,30 @@ def test_scan_continues_when_tcc_database_is_unavailable(tmp_path):
     assert report["summary"]["processes_scanned"] == len(PROCS)
     assert report["summary"]["tcc_status"] == "unavailable"
     assert any(f["id"].startswith("proc_") for f in report["findings"])
+
+
+
+def test_scan_includes_crontab_and_detects_suspicious_command(tmp_path, monkeypatch):
+    from app import collectors
+
+    monkeypatch.setattr(
+        collectors, "collect_crontab",
+        lambda: {
+            "status": "ok",
+            "detail": "mock crontab",
+            "rows": [{
+                "line": 4,
+                "schedule": "@reboot",
+                "command": "/tmp/RefogMonitor",
+            }],
+        },
+    )
+
+    report = scan(tmp_path)
+
+    assert report["summary"]["cron_items"] == 1
+    assert report["summary"]["cron_status"] == "ok"
+    assert report["cron_items"][0]["line"] == 4
+    ids = {finding["id"] for finding in report["findings"]}
+    assert "cron_monitoring_command" in ids
+    assert "cron_suspicious_location" in ids

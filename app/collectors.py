@@ -87,6 +87,62 @@ def collect_launch_items(directories) -> tuple[list[dict], list[dict]]:
     return items, problems
 
 
+
+MAX_CRON_LINES = 200
+MAX_CRON_LINE_LENGTH = 1000
+
+
+def collect_crontab() -> dict:
+    """Read the current user's crontab only. Never creates or changes scheduled jobs."""
+    try:
+        result = subprocess.run(
+            ["crontab", "-l"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as error:
+        return {"status": "unavailable", "detail": str(error)[:200], "rows": []}
+
+    if result.returncode != 0:
+        message = (result.stderr or "").strip()
+        if "no crontab" in message.lower():
+            return {"status": "ok", "detail": "No current-user crontab entries.", "rows": []}
+        return {
+            "status": "unavailable",
+            "detail": message[:200] or "Could not read the current user's crontab.",
+            "rows": [],
+        }
+
+    rows = []
+    for number, raw in enumerate(result.stdout.splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#") or len(rows) >= MAX_CRON_LINES:
+            continue
+        line = line[:MAX_CRON_LINE_LENGTH]
+
+        parts = line.split(None, 1)
+        if parts and parts[0].startswith("@") and len(parts) == 2:
+            schedule, command = parts
+        else:
+            fields = line.split(None, 5)
+            if len(fields) == 6:
+                schedule = " ".join(fields[:5])
+                command = fields[5]
+            else:
+                schedule = "(unparsed)"
+                command = line
+
+        rows.append({
+            "line": number,
+            "schedule": schedule[:100],
+            "command": command[:MAX_CRON_LINE_LENGTH],
+        })
+
+    return {"status": "ok", "detail": "Current-user crontab read.", "rows": rows}
+
+
 def read_tcc(paths) -> dict:
     """Read Accessibility / Input Monitoring grants from TCC databases (read-only). Needs Full Disk Access."""
     rows, denied, seen = [], 0, 0
