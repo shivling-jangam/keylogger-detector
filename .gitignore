@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.db
+.env
+
+# Personal scan results: never publish these
+data/
+*baseline*.json
+my-allowlist*.json
+reports/

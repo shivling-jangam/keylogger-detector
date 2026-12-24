@@ -1,0 +1,204 @@
+{
+  "status": "completed",
+  "method": "local_heuristic_scan",
+  "platform": "synthetic-demo",
+  "scanned_at": "2026-12-24T00:00:00+00:00",
+  "summary": {
+    "processes_scanned": 4,
+    "processes_unreadable": 0,
+    "launch_items": 2,
+    "permissions_reviewed": 3,
+    "tcc_status": "ok",
+    "findings": 10,
+    "suppressed_by_allowlist": 0,
+    "by_severity": {
+      "high": 3,
+      "medium": 3,
+      "low": 4,
+      "info": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "tcc_permission_suspicious_location",
+      "severity": "high",
+      "category": "permission",
+      "title": "Accessibility granted to a program in an unusual location",
+      "subject": "/tmp/demo/capture",
+      "evidence": "/tmp/demo/capture",
+      "recommendation": "Revoke the permission and investigate this program.",
+      "identifiers": [
+        "/tmp/demo/capture"
+      ]
+    },
+    {
+      "id": "launch_suspicious_location",
+      "severity": "high",
+      "category": "persistence",
+      "title": "Launch item starts a program from a temporary or shared folder",
+      "subject": "com.example.updater",
+      "evidence": "/private/tmp/updater",
+      "recommendation": "Remove it only after confirming it is not yours.",
+      "identifiers": [
+        "com.example.updater",
+        "/tmp/tmp0wd8gv2b/LaunchAgents/com.example.updater.plist",
+        "/private/tmp/updater"
+      ]
+    },
+    {
+      "id": "proc_multiple_indicators",
+      "severity": "high",
+      "category": "process",
+      "title": "Several suspicious traits on one process",
+      "subject": "RefogMonitor (pid 303)",
+      "evidence": "proc_hidden_location, proc_monitoring_name",
+      "recommendation": "Investigate this process first.",
+      "identifiers": [
+        "RefogMonitor",
+        "/Users/demo/.hidden/RefogMonitor"
+      ]
+    },
+    {
+      "id": "tcc_input_monitoring",
+      "severity": "medium",
+      "category": "permission",
+      "title": "Input Monitoring permission granted",
+      "subject": "com.example.macro-tool",
+      "evidence": "Input Monitoring: allowed",
+      "recommendation": "This app can observe keystrokes system-wide. Remove it in System Settings > Privacy & Security if you do not use it.",
+      "identifiers": [
+        "com.example.macro-tool"
+      ]
+    },
+    {
+      "id": "proc_monitoring_name",
+      "severity": "medium",
+      "category": "process",
+      "title": "Name resembles keylogging or monitoring software",
+      "subject": "RefogMonitor (pid 303)",
+      "evidence": "RefogMonitor",
+      "recommendation": "Some of these are legitimate parental-control or employee-monitoring tools. Confirm you installed it.",
+      "identifiers": [
+        "RefogMonitor",
+        "/Users/demo/.hidden/RefogMonitor"
+      ]
+    },
+    {
+      "id": "proc_input_api_script",
+      "severity": "medium",
+      "category": "process",
+      "title": "Script uses keyboard or input-event APIs",
+      "subject": "python3 (pid 202)",
+      "evidence": "pynput, import keyboard",
+      "recommendation": "Automation tools and accessibility helpers use these APIs legitimately. Read the script to confirm.",
+      "identifiers": [
+        "python3",
+        "/usr/bin/python3",
+        "/tmp/demo/capture.py"
+      ]
+    },
+    {
+      "id": "tcc_accessibility",
+      "severity": "low",
+      "category": "permission",
+      "title": "Accessibility permission granted",
+      "subject": "/tmp/demo/capture",
+      "evidence": "Accessibility: allowed",
+      "recommendation": "This app can control the computer and may observe input. Remove it in System Settings > Privacy & Security if you do not use it.",
+      "identifiers": [
+        "/tmp/demo/capture"
+      ]
+    },
+    {
+      "id": "launch_target_missing",
+      "severity": "low",
+      "category": "persistence",
+      "title": "Launch item points to a missing program",
+      "subject": "com.example.helper",
+      "evidence": "/Applications/Helper.app/Contents/MacOS/helper",
+      "recommendation": "Usually a leftover from an uninstalled app; safe to remove if unknown.",
+      "identifiers": [
+        "com.example.helper",
+        "/tmp/tmp0wd8gv2b/LaunchAgents/com.example.helper.plist",
+        "/Applications/Helper.app/Contents/MacOS/helper"
+      ]
+    },
+    {
+      "id": "launch_target_missing",
+      "severity": "low",
+      "category": "persistence",
+      "title": "Launch item points to a missing program",
+      "subject": "com.example.updater",
+      "evidence": "/private/tmp/updater",
+      "recommendation": "Usually a leftover from an uninstalled app; safe to remove if unknown.",
+      "identifiers": [
+        "com.example.updater",
+        "/tmp/tmp0wd8gv2b/LaunchAgents/com.example.updater.plist",
+        "/private/tmp/updater"
+      ]
+    },
+    {
+      "id": "proc_hidden_location",
+      "severity": "low",
+      "category": "process",
+      "title": "Process runs from a hidden folder",
+      "subject": "RefogMonitor (pid 303)",
+      "evidence": "/Users/demo/.hidden/RefogMonitor",
+      "recommendation": "Confirm you know what installed this program.",
+      "identifiers": [
+        "RefogMonitor",
+        "/Users/demo/.hidden/RefogMonitor"
+      ]
+    }
+  ],
+  "suppressed": [],
+  "launch_items": [
+    {
+      "label": "com.example.helper",
+      "path": "/tmp/tmp0wd8gv2b/LaunchAgents/com.example.helper.plist",
+      "program": [
+        "/Applications/Helper.app/Contents/MacOS/helper"
+      ]
+    },
+    {
+      "label": "com.example.updater",
+      "path": "/tmp/tmp0wd8gv2b/LaunchAgents/com.example.updater.plist",
+      "program": [
+        "/private/tmp/updater"
+      ]
+    }
+  ],
+  "permissions": [
+    {
+      "service": "kTCCServiceListenEvent",
+      "client": "com.example.macro-tool",
+      "client_type": 0,
+      "allowed": true,
+      "last_modified": "2026-09-21T14:13:20+00:00"
+    },
+    {
+      "service": "kTCCServiceAccessibility",
+      "client": "/tmp/demo/capture",
+      "client_type": 1,
+      "allowed": true,
+      "last_modified": "2026-09-21T14:15:00+00:00"
+    },
+    {
+      "service": "kTCCServiceAccessibility",
+      "client": "com.apple.Terminal",
+      "client_type": 0,
+      "allowed": true,
+      "last_modified": "2026-09-21T14:16:40+00:00"
+    }
+  ],
+  "tcc": {
+    "status": "ok",
+    "detail": "Read permission grants."
+  },
+  "interpretation": "This scan lists suspicious traits and permissions for you to review. It cannot prove that a keylogger is present or absent. It does not detect hardware keyloggers, kernel-level or in-memory malware, or tools that hide from normal process listings. Many flagged items are legitimate accessibility, automation or monitoring software.",
+  "limitations": [
+    "No keystrokes, screen content or file contents (other than script text for keyword checks) are read or stored.",
+    "Heuristics and name lists are incomplete and can produce false positives and false negatives.",
+    "Some processes and permission data are not readable without elevated access (Full Disk Access on macOS)."
+  ]
+}

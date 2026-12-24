@@ -1,0 +1,5 @@
+{
+  "names": ["ollama"],
+  "paths": ["/Applications/Karabiner-Elements.app/"],
+  "bundle_ids": ["org.pqrs.Karabiner-Elements"]
+}
