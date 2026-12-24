@@ -1,5 +1,7 @@
 # Keylogger Detector
 
+[![Keylogger Detector CI](https://github.com/shivling-jangam/keylogger-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/shivling-jangam/keylogger-detector/actions)
+
 A defensive, **read-only** portfolio project that helps you review your own computer for signs of keystroke-capturing
 software. It reviews four areas and reports findings with plain-language advice:
 
@@ -70,3 +72,11 @@ device**, remove the item, and consider a reinstall or professional help. Do not
 
 ## Future improvements
 Login Items inspection, browser-extension review, a labelled test corpus, scheduled scans with notifications, Windows and Linux persistence checks.
+
+## Dashboard Screenshots
+
+The dashboard provides a synthetic demo report and a local live-scan mode.
+
+![Keylogger Detector Dashboard](docs/images/dashboard-overview.png)
+
+To try the dashboard locally, follow the Run instructions above.
